@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="favicon.png">
 <title>Sanctions &amp; Restricted Regions — FarmSolDirect</title>
 <meta name="description" content="FarmSolDirect sanctions compliance policy. Compliance with OFAC, EU, UK, and Australian sanctions. Lists restricted jurisdictions and geographic screening methods.">
 <link rel="stylesheet" href="style.css">
@@ -12,7 +13,7 @@
 <a class="back" href="index.html">&larr; Back to Legal</a>
 
 <h1>Sanctions &amp; Restricted Regions Policy</h1>
-<span class="updated">Effective date: 20 February 2026 &middot; Last updated: 20 February 2026 &middot; Version 1.0</span>
+<span class="updated">Effective date: 20 February 2026 &middot; Last updated: 8 August 2026 &middot; Version 1.1</span>
 
 <div class="callout">
   <strong>Compliance commitment:</strong> FarmSolDirect is committed to complying with all applicable international sanctions laws and regulations. This policy describes how we implement geographic restrictions to meet our legal obligations.
@@ -32,28 +33,29 @@
 <p>Although FarmSolDirect is an informational tool that does not facilitate transactions, custody digital assets, or provide financial services, we recognise that displaying agricultural market data and incorporating Solana blockchain connectivity may be subject to restrictions in certain jurisdictions under applicable sanctions regimes. We implement geographic restrictions as a precautionary compliance measure.</p>
 
 <h2>2. Restricted Jurisdictions</h2>
-<p>FarmSolDirect is not available in the following jurisdictions due to comprehensive or targeted international sanctions. This list reflects jurisdictions subject to sanctions programmes as of the effective date of this policy:</p>
+<p>FarmSolDirect is not available in the following <strong>21</strong> jurisdictions due to comprehensive or targeted international sanctions. The list below matches the country list built into the App exactly. Blocking is applied at whole-country level: where a sanctions programme targets only specific regions, entities or individuals, the App still blocks the entire country. Ukraine is <strong>not</strong> blocked; devices reporting a Russian SIM, carrier or timezone (including the Simferopol timezone) are treated as Russia.</p>
 
 <table>
   <tr><th>Jurisdiction</th><th>ISO code</th><th>Sanctions basis</th></tr>
-  <tr><td>Cuba</td><td>CU</td><td>OFAC</td></tr>
-  <tr><td>Iran</td><td>IR</td><td>OFAC, EU, UK, AU</td></tr>
-  <tr><td>North Korea</td><td>KP</td><td>OFAC, EU, UK, AU, UN</td></tr>
-  <tr><td>Syria</td><td>SY</td><td>OFAC, EU, UK, AU</td></tr>
-  <tr><td>Crimea region (Ukraine)</td><td>&mdash;</td><td>OFAC, EU, UK, AU</td></tr>
-  <tr><td>Donetsk People's Republic (Ukraine)</td><td>&mdash;</td><td>OFAC, EU, UK, AU</td></tr>
-  <tr><td>Luhansk People's Republic (Ukraine)</td><td>&mdash;</td><td>OFAC, EU, UK, AU</td></tr>
-  <tr><td>Russia</td><td>RU</td><td>OFAC (sectoral), EU, UK, AU</td></tr>
-  <tr><td>Belarus</td><td>BY</td><td>EU, UK, AU</td></tr>
-  <tr><td>Venezuela (targeted)</td><td>VE</td><td>OFAC (targeted), EU</td></tr>
-  <tr><td>Myanmar (Burma)</td><td>MM</td><td>OFAC, EU, UK, AU</td></tr>
   <tr><td>Afghanistan</td><td>AF</td><td>OFAC (Taliban), EU, UK, AU, UN</td></tr>
+  <tr><td>Belarus</td><td>BY</td><td>EU, UK, AU</td></tr>
   <tr><td>Central African Republic</td><td>CF</td><td>EU, UK, AU, UN</td></tr>
-  <tr><td>Democratic Republic of Congo</td><td>CD</td><td>OFAC, EU, UK, AU, UN</td></tr>
+  <tr><td>Cuba</td><td>CU</td><td>OFAC</td></tr>
+  <tr><td>Democratic Republic of the Congo</td><td>CD</td><td>OFAC, EU, UK, AU, UN</td></tr>
+  <tr><td>Haiti</td><td>HT</td><td>OFAC (targeted), EU, UK, AU, UN</td></tr>
+  <tr><td>Iran</td><td>IR</td><td>OFAC, EU, UK, AU</td></tr>
+  <tr><td>Lebanon</td><td>LB</td><td>OFAC (targeted), EU, UK, AU</td></tr>
   <tr><td>Libya</td><td>LY</td><td>OFAC, EU, UK, AU, UN</td></tr>
+  <tr><td>Mali</td><td>ML</td><td>OFAC (targeted), EU, UK, AU, UN</td></tr>
+  <tr><td>Myanmar (Burma)</td><td>MM</td><td>OFAC, EU, UK, AU</td></tr>
+  <tr><td>Nicaragua</td><td>NI</td><td>OFAC (targeted), EU, UK</td></tr>
+  <tr><td>North Korea</td><td>KP</td><td>OFAC, EU, UK, AU, UN</td></tr>
+  <tr><td>Russia</td><td>RU</td><td>OFAC (sectoral), EU, UK, AU</td></tr>
   <tr><td>Somalia</td><td>SO</td><td>OFAC, EU, UK, AU, UN</td></tr>
   <tr><td>South Sudan</td><td>SS</td><td>OFAC, EU, UK, AU, UN</td></tr>
   <tr><td>Sudan</td><td>SD</td><td>OFAC</td></tr>
+  <tr><td>Syria</td><td>SY</td><td>OFAC, EU, UK, AU</td></tr>
+  <tr><td>Venezuela (targeted)</td><td>VE</td><td>OFAC (targeted), EU</td></tr>
   <tr><td>Yemen</td><td>YE</td><td>OFAC, EU, UK, AU, UN</td></tr>
   <tr><td>Zimbabwe</td><td>ZW</td><td>OFAC (targeted), EU, UK, AU</td></tr>
 </table>
@@ -69,17 +71,15 @@
   <tr><th>Priority</th><th>Method</th><th>Data source</th><th>Reliability</th></tr>
   <tr><td>1</td><td>SIM card country code</td><td>TelephonyManager (SIM operator)</td><td>Highest &mdash; physical SIM is issued in a specific country</td></tr>
   <tr><td>2</td><td>Network carrier country</td><td>TelephonyManager (network operator)</td><td>High &mdash; carrier-reported country code</td></tr>
-  <tr><td>3</td><td>Geocoder reverse lookup</td><td>Android Geocoder (coarse location)</td><td>High &mdash; network-based location resolution</td></tr>
-  <tr><td>4</td><td>Device locale setting</td><td>Android system locale</td><td>Moderate &mdash; user-configurable but indicative</td></tr>
-  <tr><td>5</td><td>Timezone analysis</td><td>Android timezone setting</td><td>Low &mdash; used only as supplementary signal</td></tr>
+  <tr><td>3</td><td>Device locale setting</td><td>Android system locale</td><td>Moderate &mdash; user-configurable but indicative</td></tr>
+  <tr><td>4</td><td>Timezone analysis</td><td>Android timezone setting</td><td>Low &mdash; used only as supplementary signal</td></tr>
 </table>
 
 <h3>3.1 Privacy-preserving design</h3>
 <ul>
   <li>All screening is performed <strong>entirely on-device</strong> &mdash; no location data is transmitted to any server</li>
-  <li>Coarse location (when available) is used only for Geocoder reverse lookup and is <strong>immediately discarded</strong> after obtaining the country code</li>
+  <li>The App declares <strong>no location permission</strong> and uses no IP-geolocation service; only SIM, carrier, locale and timezone signals are read</li>
   <li>No location history is stored, logged, or recorded</li>
-  <li>The location permission can be denied &mdash; the app falls back to SIM/carrier/locale/timezone methods</li>
   <li>See our <a href="privacy.html">Privacy Policy</a> for full details on location data handling</li>
 </ul>
 
@@ -96,7 +96,6 @@
 <p>We acknowledge that on-device geographic screening has inherent limitations:</p>
 <ul>
   <li>SIM-based detection may not reflect the user's current physical location (e.g., travelling with a foreign SIM)</li>
-  <li>Location services depend on device-reported data, which may be inaccurate</li>
   <li>VPNs or location spoofing tools may circumvent geographic restrictions</li>
   <li>Dual-SIM devices may report ambiguous country information</li>
 </ul>

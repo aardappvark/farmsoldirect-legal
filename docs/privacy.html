@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="favicon.png">
 <title>Privacy Policy — FarmSolDirect</title>
 <meta name="description" content="FarmSolDirect privacy policy. How we handle your data — compliant with Australian Privacy Act, GDPR, CCPA, APPI, PIPA, and PDPA.">
 <link rel="stylesheet" href="style.css">
@@ -12,10 +13,10 @@
 <a class="back" href="index.html">&larr; Back to Legal</a>
 
 <h1>Privacy Policy</h1>
-<span class="updated">Effective date: 20 February 2026 &middot; Last updated: 20 February 2026 &middot; Version 1.0</span>
+<span class="updated">Effective date: 20 February 2026 &middot; Last updated: 8 August 2026 &middot; Version 1.1</span>
 
 <div class="callout">
-  <strong>Summary:</strong> FarmSolDirect stores all data locally on your device. We do not operate servers, collect personal information, or track your behaviour. Buy requests, sell listings, and counter-offers remain entirely on your device and are only shared when you explicitly use the Android share function. The only network requests are read-only API calls to fetch publicly available currency exchange rates, geolocation data, and blockchain data.
+  <strong>Summary:</strong> FarmSolDirect stores all data locally on your device. We do not operate servers, collect personal information, or track your behaviour. Buy requests, sell listings, and counter-offers remain entirely on your device and are only shared when you explicitly use the Android share function. The only network requests are read-only API calls to fetch publicly available currency exchange rates and, if you connect a wallet, to check that wallet's public address for a Seeker Genesis Token.
 </div>
 
 <h2>1. Data Controller</h2>
@@ -35,7 +36,7 @@
 <table>
   <tr><th>Data type</th><th>Purpose</th><th>Legal basis (GDPR)</th></tr>
   <tr><td>User profile (role, display name, region, currency &amp; unit preferences)</td><td>Personalise the app experience for buyers and sellers</td><td>Contract (Art. 6(1)(b))</td></tr>
-  <tr><td>Wallet public address &amp; wallet name</td><td>Display wallet identity and SOL balance (opt-in)</td><td>Consent (Art. 6(1)(a))</td></tr>
+  <tr><td>Wallet public address &amp; wallet name</td><td>Display wallet identity in the App (opt-in)</td><td>Consent (Art. 6(1)(a))</td></tr>
   <tr><td>SGT status &amp; member number</td><td>Display Seeker Genesis Token verification</td><td>Consent (Art. 6(1)(a))</td></tr>
   <tr><td>Buy requests (produce, quantity, specs, delivery address, pricing)</td><td>Store buyer-created purchase requests locally</td><td>Contract (Art. 6(1)(b))</td></tr>
   <tr><td>Sell listings (produce, pricing, availability, location)</td><td>Store seller-created listing information locally</td><td>Contract (Art. 6(1)(b))</td></tr>
@@ -50,19 +51,18 @@
   <strong>Important:</strong> Buy requests, sell listings, and counter-offers are user-entered business information that is stored <strong>exclusively on your device</strong>. FarmSolDirect does <strong>not</strong> transmit, upload, or sync this data to any server, database, or cloud service. This data is only shared outside your device when <strong>you</strong> explicitly choose to use the Android Share Intent (e.g., sharing via WhatsApp, Telegram, email, or SMS). FarmSolDirect has no visibility into or control over data once you share it through those third-party channels.
 </div>
 
-<h3>2.3 Coarse location (ACCESS_COARSE_LOCATION)</h3>
-<p>FarmSolDirect requests Android coarse location permission <strong>solely for regulatory compliance</strong> — specifically to detect whether the device is located in a jurisdiction subject to international sanctions. This permission:</p>
+<h3>2.3 Region detection (no location permission)</h3>
+<p>FarmSolDirect requests <strong>no location permission of any kind</strong> and uses no IP-geolocation service. To detect whether the device is associated with a jurisdiction subject to international sanctions, the App reads only on-device signals at startup:</p>
 <ul>
-  <li>Is used <strong>only at app startup</strong> for sanctions screening</li>
-  <li>Returns approximate location (network-based, not GPS)</li>
-  <li>Is <strong>not stored</strong>, <strong>not logged</strong>, and <strong>not transmitted</strong> to any server</li>
-  <li>Is processed entirely on-device using Android Geocoder</li>
-  <li>Can be denied — the app will fall back to SIM card and network carrier country detection</li>
+  <li>SIM card country code and mobile carrier country code</li>
+  <li>Android system locale</li>
+  <li>Android system timezone</li>
 </ul>
-<p><strong>Legal basis (GDPR):</strong> Legitimate interest (Art. 6(1)(f)) — compliance with international sanctions law. We have conducted a balancing test and determined that the compelling legal obligation to screen for sanctioned regions outweighs the minimal privacy intrusion of a single on-device coarse location check that is never stored or transmitted.</p>
+<p>These signals are evaluated <strong>entirely on your device</strong>. The resulting country code is <strong>not stored</strong>, <strong>not logged</strong>, and <strong>not transmitted</strong> to any server.</p>
+<p><strong>Legal basis (GDPR):</strong> Legitimate interest (Art. 6(1)(f)) — compliance with international sanctions law. The signals used are device configuration values, not location data, and are never transmitted.</p>
 
 <h3>2.4 Notifications (POST_NOTIFICATIONS)</h3>
-<p>FarmSolDirect requests the POST_NOTIFICATIONS permission to deliver <strong>local reminders</strong> scheduled via Android WorkManager (e.g., market day reminders, listing expiry reminders). These notifications are generated entirely on your device — no push notification service, no server, and no external messaging infrastructure is involved. You can disable notifications at any time in Android Settings.</p>
+<p>FarmSolDirect requests the POST_NOTIFICATIONS permission to deliver <strong>local reminders</strong> scheduled via Android WorkManager (e.g., a weekly market-day reminder and periodic listing-review reminders). These notifications are generated entirely on your device — no push notification service, no server, and no external messaging infrastructure is involved. You can disable notifications at any time in Android Settings.</p>
 
 <h3>2.5 Data we do NOT collect</h3>
 <ul>
@@ -73,7 +73,7 @@
   <li>Usage analytics, behavioural tracking, or session data</li>
   <li>Cookies, browser history, or web tracking data</li>
   <li>Biometric data</li>
-  <li>Health, financial (beyond read-only public blockchain balance), or demographic data</li>
+  <li>Health, financial, or demographic data. The App does not read wallet balances and never builds, signs, or submits a blockchain transaction</li>
   <li>Contact lists, call logs, SMS, camera, or microphone data</li>
   <li>Transaction data, payment information, or banking details</li>
   <li>Actual produce orders, invoices, or fulfilment records — FarmSolDirect is an informational tool only</li>
@@ -88,13 +88,12 @@
 <table>
   <tr><th>Service</th><th>Endpoint</th><th>Data retrieved</th><th>User data sent</th></tr>
   <tr><td>Frankfurter API</td><td>api.frankfurter.dev</td><td>Currency exchange rates for price conversion</td><td>None</td></tr>
-  <tr><td>ipwho.is</td><td>ipwho.is</td><td>IP-based geolocation for country detection (sanctions screening)</td><td>Device IP address*</td></tr>
-  <tr><td>Solana RPC</td><td>api.mainnet-beta.solana.com</td><td>Wallet SOL balance; SGT token account check</td><td>Wallet public address**</td></tr>
+  <tr><td>Solana RPC</td><td>api.mainnet-beta.solana.com</td><td>Seeker Genesis Token account check</td><td>Wallet public address*</td></tr>
 </table>
 
-<p>* Your device's IP address is inherently sent to ipwho.is as part of the geolocation request. This is used solely for sanctions region screening as a fallback when on-device location detection is unavailable. We do not control how ipwho.is handles IP addresses — please refer to their privacy policy.</p>
+<p>These are the only two hosts the App contacts. There is no analytics endpoint, no crash-reporting endpoint, and no fallback RPC provider.</p>
 
-<p>** Your Solana wallet public address is sent to the Solana RPC endpoint <strong>only when you have opted in</strong> by signing in with your wallet. Wallet public addresses are publicly visible on the Solana blockchain and are not generally considered personal information, though GDPR may classify pseudonymous identifiers as personal data. The legal basis for this processing is your explicit consent (Art. 6(1)(a) GDPR).</p>
+<p>* Your Solana wallet public address is sent to the Solana RPC endpoint <strong>only when you have opted in</strong> by signing in with your wallet. Wallet public addresses are publicly visible on the Solana blockchain and are not generally considered personal information, though GDPR may classify pseudonymous identifiers as personal data. The legal basis for this processing is your explicit consent (Art. 6(1)(a) GDPR).</p>
 
 <div class="callout callout-green">
   <strong>Note on IP addresses:</strong> When FarmSolDirect makes HTTP requests to the above APIs, your device's IP address is inherently transmitted as part of the network protocol. This is standard for all internet-connected applications. We do not control how these third-party services handle IP addresses — please refer to their respective privacy policies.
@@ -122,7 +121,7 @@
 <h2>7. Data Security</h2>
 <p>We implement the following security measures to protect locally stored data:</p>
 <ul>
-  <li><strong>Encryption at rest:</strong> Wallet-related data (public address, wallet name, SGT status) is stored using Android <code>EncryptedSharedPreferences</code> with AES-256-SIV encryption (via Google Tink)</li>
+  <li><strong>Encryption at rest:</strong> Wallet-related data (public address, wallet name, SGT status) is stored using Android <code>EncryptedSharedPreferences</code> (AES-256-SIV for keys, AES-256-GCM for values, via Google Tink), falling back to standard app-private storage if the device keystore is unavailable</li>
   <li><strong>Encryption in transit:</strong> All network communications use HTTPS/TLS encryption</li>
   <li><strong>App-private storage:</strong> All SharedPreferences files and local JSON data files are stored in the app's private directory, inaccessible to other apps on non-rooted devices</li>
   <li><strong>No remote attack surface:</strong> With no server infrastructure, there is no server-side data to breach</li>
@@ -137,11 +136,11 @@
   <li><strong>Clearing app data:</strong> Android Settings &rarr; Apps &rarr; FarmSolDirect &rarr; Storage &rarr; Clear Data (clears all preferences and local files)</li>
   <li><strong>Uninstalling the app:</strong> Removes all FarmSolDirect data from your device</li>
 </ul>
-<p>Since no data is stored on our servers, deletion from your device constitutes complete deletion. Note that any data you have previously shared via the Android Share Intent (e.g., to WhatsApp, email) is governed by those third-party services and is outside our control.</p>
+<p>The App sets <code>allowBackup="false"</code>, so its data is excluded from Android/Google backups and does not survive uninstalling. Since no data is stored on our servers, deletion from your device constitutes complete deletion. Note that any data you have previously shared via the Android Share Intent (e.g., to WhatsApp, email) is governed by those third-party services and is outside our control.</p>
 
 <h2>9. International Data Transfers</h2>
 <p>FarmSolDirect does not transfer personal data to our servers (we have none). However, when FarmSolDirect makes API calls to third-party services (see Section 4), network requests may be routed through servers located outside your country of residence, including servers in the United States and Europe.</p>
-<p>For users in the EEA or UK: these API calls are limited to fetching publicly available currency exchange rates, geolocation data for sanctions compliance, and, where you have consented, querying your wallet's public balance. We rely on the derogation under Article 49(1)(a) GDPR (explicit consent for wallet balance queries), Article 49(1)(c) (necessary for the performance of the contract for currency data retrieval), and Article 49(1)(d) (necessary for important reasons of public interest for sanctions screening).</p>
+<p>For users in the EEA or UK: these API calls are limited to fetching publicly available currency exchange rates and, where you have consented by connecting a wallet, querying that wallet's public address for a Seeker Genesis Token. We rely on the derogation under Article 49(1)(a) GDPR (explicit consent for the wallet query) and Article 49(1)(c) (necessary for the performance of the contract for currency data retrieval).</p>
 
 <h2>10. Your Rights</h2>
 
@@ -153,7 +152,7 @@
   <li><strong>Right to erasure</strong> (Art. 17) — You may delete all data by clearing app data or uninstalling (see Section 8).</li>
   <li><strong>Right to restriction of processing</strong> (Art. 18) — You may restrict processing by revoking permissions in Android settings.</li>
   <li><strong>Right to data portability</strong> (Art. 20) — As all data is stored locally in standard Android SharedPreferences and JSON files, it is inherently portable.</li>
-  <li><strong>Right to object</strong> (Art. 21) — You may object to processing based on legitimate interest (sanctions screening) by denying the location permission.</li>
+  <li><strong>Right to object</strong> (Art. 21) — You may object to processing based on legitimate interest (sanctions screening); as no personal data is transmitted for that check, the only way to stop it entirely is to stop using the App.</li>
   <li><strong>Right to withdraw consent</strong> (Art. 7(3)) — You may withdraw wallet-related consent at any time by disconnecting your wallet.</li>
   <li><strong>Right to lodge a complaint</strong> — You may lodge a complaint with your local supervisory authority.</li>
 </ul>
@@ -174,7 +173,7 @@
   <li><strong>Right to opt-out of sale:</strong> <strong>We do not sell, share, or rent any personal information to any third party.</strong></li>
   <li><strong>Right to non-discrimination:</strong> We will not discriminate against you for exercising your privacy rights</li>
   <li><strong>Right to correct:</strong> Correct inaccurate personal information via app settings</li>
-  <li><strong>Right to limit use of sensitive personal information:</strong> We do not process sensitive personal information beyond the coarse location check described in Section 2.3</li>
+  <li><strong>Right to limit use of sensitive personal information:</strong> We do not process sensitive personal information, and we do not collect precise or approximate location</li>
 </ul>
 
 <h3>10.4 Japan (Act on Protection of Personal Information — APPI)</h3>
@@ -205,7 +204,7 @@
   <li>We do not engage in large-scale processing of personal data</li>
   <li>We do not systematically monitor public areas</li>
   <li>We do not process special categories of data</li>
-  <li>Location data is processed on-device only and never stored or transmitted</li>
+  <li>No location data is collected at all; region detection uses device configuration signals only</li>
   <li>All user-entered business data (buy requests, sell listings, counter-offers) remains on-device</li>
 </ul>
 
