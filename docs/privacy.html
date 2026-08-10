@@ -16,7 +16,7 @@
 <span class="updated">Effective date: 20 February 2026 &middot; Last updated: 8 August 2026 &middot; Version 1.1</span>
 
 <div class="callout">
-  <strong>Summary:</strong> FarmSolDirect stores all data locally on your device. We do not operate servers, collect personal information, or track your behaviour. Buy requests, sell listings, and counter-offers remain entirely on your device and are only shared when you explicitly use the Android share function. The only network requests are read-only API calls to fetch publicly available currency exchange rates and, if you connect a wallet, to check that wallet's public address for a Seeker Genesis Token.
+  <strong>Summary:</strong> FarmSolDirect stores all your data locally on your device. We collect no personal information and do not track your behaviour. Buy requests, sell listings, and counter-offers remain entirely on your device and are only shared when you explicitly use the Android share function. The App makes three kinds of network request and no others: an anonymous usage count to an endpoint of ours, containing an event name and nothing else and switchable off in Settings (<a href="#analytics">section 4a</a>); a read-only call for publicly available currency exchange rates; and, if you connect a wallet, a read-only check of that wallet's public address for a Seeker Genesis Token.
 </div>
 
 <h2>1. Data Controller</h2>
@@ -30,7 +30,8 @@
 <p>For the purposes of the EU General Data Protection Regulation (GDPR) and UK General Data Protection Regulation (UK GDPR), the data controller is the developer identified above. If you are located in the European Economic Area (EEA) or United Kingdom and have questions about data protection, please contact us at the email address above.</p>
 
 <h2>2. What Data FarmSolDirect Collects</h2>
-<p>FarmSolDirect is designed with a <strong>privacy-first, local-only architecture</strong>. All data remains exclusively on your device in app-private storage (Android SharedPreferences, EncryptedSharedPreferences, and local JSON files). No data is transmitted to any server we operate, because we do not operate any servers.</p>
+<p>FarmSolDirect is designed with a <strong>privacy-first, local-only architecture</strong>. All data you enter or create remains exclusively on your device in app-private storage (Android SharedPreferences, EncryptedSharedPreferences, and local JSON files). None of it is transmitted anywhere.</p>
+<p>The one thing the App does send to an endpoint of ours is an anonymous, aggregate usage count, described in full in <a href="#analytics">section 4a</a>. It contains an event name and nothing else, and it can be switched off in <strong>Settings &gt; Anonymous analytics</strong>.</p>
 
 <h3>2.1 Data stored locally on your device</h3>
 <table>
@@ -70,7 +71,7 @@
   <li>Private keys, seed phrases, wallet credentials, or passwords</li>
   <li>Device identifiers, Android Advertising ID, or hardware serial numbers</li>
   <li>Precise GPS location data</li>
-  <li>Usage analytics, behavioural tracking, or session data</li>
+  <li>Behavioural tracking or session data (the anonymous per-day event counts described below are not tied to any user or session)</li>
   <li>Cookies, browser history, or web tracking data</li>
   <li>Biometric data</li>
   <li>Health, financial, or demographic data. The App does not read wallet balances and never builds, signs, or submits a blockchain transaction</li>
@@ -80,7 +81,7 @@
 </ul>
 
 <h2>3. No Server-Side Data Storage</h2>
-<p>FarmSolDirect does <strong>not</strong> operate any backend servers, databases, cloud storage, or analytics infrastructure. We have no server-side systems capable of receiving, storing, or processing user data. All data exists exclusively in your device's app-private storage and is inaccessible to other applications. Buy requests, sell listings, counter-offers, and user profiles never leave your device unless you explicitly share them using the Android Share Intent.</p>
+<p>FarmSolDirect does <strong>not</strong> operate any backend servers, databases or cloud storage. We run a single analytics endpoint of our own, described below, which stores only anonymous aggregate counts. We have no server-side systems capable of receiving, storing, or processing user data. All data exists exclusively in your device's app-private storage and is inaccessible to other applications. Buy requests, sell listings, counter-offers, and user profiles never leave your device unless you explicitly share them using the Android Share Intent.</p>
 
 <h2>4. Third-Party API Calls</h2>
 <p>FarmSolDirect makes <strong>read-only</strong> API requests to the following third-party services to retrieve publicly available data. These requests are HTTPS-encrypted and no user-specific data is included in the requests except where noted:</p>
@@ -91,13 +92,35 @@
   <tr><td>Solana RPC</td><td>api.mainnet-beta.solana.com</td><td>Seeker Genesis Token account check</td><td>Wallet public address*</td></tr>
 </table>
 
-<p>These are the only two hosts the App contacts. There is no analytics endpoint, no crash-reporting endpoint, and no fallback RPC provider.</p>
+<p>These are the only two third-party hosts the App contacts. The only other host it contacts at all is our own analytics endpoint, <strong>farmsoldirect-analytics.vercel.app</strong>, described in section 4a. There is no crash-reporting endpoint and no fallback RPC provider.</p>
 
 <p>* Your Solana wallet public address is sent to the Solana RPC endpoint <strong>only when you have opted in</strong> by signing in with your wallet. Wallet public addresses are publicly visible on the Solana blockchain and are not generally considered personal information, though GDPR may classify pseudonymous identifiers as personal data. The legal basis for this processing is your explicit consent (Art. 6(1)(a) GDPR).</p>
 
 <div class="callout callout-green">
   <strong>Note on IP addresses:</strong> When FarmSolDirect makes HTTP requests to the above APIs, your device's IP address is inherently transmitted as part of the network protocol. This is standard for all internet-connected applications. We do not control how these third-party services handle IP addresses — please refer to their respective privacy policies.
 </div>
+
+<h2 id="analytics">4a. Anonymous Analytics</h2>
+<p>FarmSolDirect sends anonymous, aggregate usage counts to a single endpoint we operate,
+<strong>farmsoldirect-analytics.vercel.app</strong>. We use them to see which features are actually used
+and roughly where the App is used, so we know what to improve.</p>
+<p><strong>What is sent.</strong> The entire request body is one event name, for example
+<code>{"event_type":"app_open"}</code>. That is the whole payload. It contains no buy request, no sell
+listing, no produce type, no price, no quantity, no delivery address, no search term, no wallet address,
+no device or advertising identifier, no install id, no session id, no user id, and no location.</p>
+<p><strong>What is derived.</strong> Our host records the request's approximate country (derived by the
+hosting provider from the connection and never stored alongside anything else) and the date. We keep a
+running count per event name, per country, per day. IP addresses are not stored. Because there is no
+identifier in the request, the counts cannot be linked to you, to your device, or to each other &mdash;
+two events from the same phone are indistinguishable from two events from two different phones.</p>
+<p><strong>How to switch it off.</strong> <strong>Settings &gt; Anonymous analytics.</strong> While it is
+off, the App sends nothing to this endpoint at all. No feature of the App depends on it.</p>
+<p><strong>Legal basis (GDPR).</strong> Legitimate interest (Art. 6(1)(f)) in understanding aggregate
+product usage. The data is anonymous rather than pseudonymous &mdash; it carries no identifier that could
+single you out, so it is not personal data within the meaning of Art. 4(1) and there is nothing in it we
+could retrieve, correct, or erase on request. The off switch is provided regardless.</p>
+<p><strong>Retention.</strong> Aggregate counts are kept indefinitely, since they describe events rather
+than people. No raw request log is retained.</p>
 
 <h2>5. Mobile Wallet Adapter (MWA)</h2>
 <p>Wallet sign-in uses Solana's Mobile Wallet Adapter protocol with Sign In With Solana (SIWS), which operates <strong>entirely locally</strong> between FarmSolDirect and your wallet app on the same device via Android inter-process communication. During the MWA sign-in process:</p>
@@ -209,7 +232,7 @@
 </ul>
 
 <h2>14. Do Not Track</h2>
-<p>FarmSolDirect does not track users in any way and therefore inherently honours Do Not Track (DNT) signals. There is no tracking to disable.</p>
+<p>FarmSolDirect builds no profile of any user and performs no cross-site or cross-app tracking, so a Do Not Track signal has nothing to switch off. The one thing you can switch off is our anonymous analytics, in <strong>Settings &gt; Anonymous analytics</strong>.</p>
 
 <h2>15. Local Storage Disclosure (ePrivacy)</h2>
 <p>For the purposes of the EU ePrivacy Directive (2002/58/EC) and its national implementations: FarmSolDirect stores configuration data, user profiles, buy requests, sell listings, counter-offers, and favourites on your device using Android SharedPreferences, EncryptedSharedPreferences, and local JSON files. This storage is <strong>strictly necessary</strong> for the functioning of the application (exempted from consent requirements under Art. 5(3)) and does not involve any tracking, profiling, or advertising functionality.</p>
